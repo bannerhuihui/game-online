@@ -1,0 +1,12 @@
+# Cocos Creator
+/library/
+/temp/
+/local/
+/build/
+/native/
+/profiles/
+/.creator/
+
+# OS
+.DS_Store
+Thumbs.db

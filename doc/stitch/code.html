@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>PlayHub Lobby</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#dde2f3",
+                    "secondary": "#4d6265",
+                    "on-primary": "#ffffff",
+                    "primary": "#705d00",
+                    "primary-container": "#ffd700",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#ecf0ff",
+                    "secondary-container": "#d0e7ea",
+                    "on-primary-container": "#705e00",
+                    "on-tertiary-container": "#006e1c",
+                    "secondary-fixed": "#d0e7ea",
+                    "tertiary": "#006e1c",
+                    "outline-variant": "#d0c6ab",
+                    "primary-fixed": "#ffe16d",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#dde2f3",
+                    "on-background": "#161c28",
+                    "inverse-surface": "#2a303d",
+                    "on-tertiary-fixed": "#002204",
+                    "background": "#f9f9ff",
+                    "on-secondary-fixed": "#091f21",
+                    "on-surface": "#161c28",
+                    "inverse-primary": "#e9c400",
+                    "surface-dim": "#d4daeb",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e2e8f9",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#e8eeff",
+                    "on-secondary-container": "#53686b",
+                    "tertiary-fixed-dim": "#78dc77",
+                    "outline": "#7e775f",
+                    "on-secondary-fixed-variant": "#364a4d",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#221b00",
+                    "primary-fixed-dim": "#e9c400",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#8bf088",
+                    "surface-tint": "#705d00",
+                    "on-primary-fixed-variant": "#544600",
+                    "surface": "#f9f9ff",
+                    "surface-container-low": "#f1f3ff",
+                    "on-surface-variant": "#4d4732",
+                    "tertiary-fixed": "#94f990",
+                    "secondary-fixed-dim": "#b4cbce",
+                    "surface-bright": "#f9f9ff",
+                    "on-tertiary-fixed-variant": "#005313"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "unit": "4px",
+                    "gutter": "12px",
+                    "lg": "24px",
+                    "container-padding": "20px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "label-lg": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "500"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+        .custom-shadow {
+            box-shadow: 0px 8px 16px rgba(47, 53, 66, 0.08);
+        }
+        .game-card-press {
+            transition: transform 0.1s ease-out;
+        }
+        .game-card-press:active {
+            transform: scale(0.96);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-background flex flex-row items-center justify-between px-container-padding py-md">
+<div class="flex items-center gap-sm transition-transform active:scale-95">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border-2 border-primary-fixed">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A close-up high-quality 3D avatar of a friendly male character with a kind expression. The avatar is designed in a modern playful style with smooth surfaces and bright, optimistic lighting. The background is a soft blue, aligning with a professional light-mode UI aesthetic. The character wears a simple stylish yellow hoodie." src="https://lh3.googleusercontent.com/aida/ADBb0uiY_bEf7rarLT3cWcsK7asHBerMHVtNH33JauCexrdi1k84Sp7VoOIACU8o3WeoI-xaqZsQTz_15PqQEf_GYN3xVkuXTG-VXbeCkyVkW8yn6NJlNxQY4PYFwIKXHPcenuMiEL7ywhb893J1VHINYX_kPlekmptYXoyeIpe_ACH3RPx-7CXTG51Ys6zrIBXpjg22O-v04GFVfNQxry8C37zTy2NIVn2Ic9rmI66OC7yU0GpWXiJqe4XgOg"/>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface">Guest_123</span>
+</div>
+<div class="flex gap-xs">
+<!-- Gold Chip -->
+<div class="flex items-center gap-1 bg-surface-container-low px-sm py-1 rounded-full border border-outline-variant hover:opacity-80 transition-all">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-label-lg text-label-lg text-on-surface">1,000</span>
+</div>
+<!-- Diamond Chip -->
+<div class="flex items-center gap-1 bg-surface-container-low px-sm py-1 rounded-full border border-outline-variant hover:opacity-80 transition-all">
+<span class="material-symbols-outlined text-[18px] text-primary">diamond</span>
+<span class="font-label-lg text-label-lg text-on-surface">50</span>
+</div>
+</div>
+</header>
+<!-- Marquee Notice -->
+<div class="mx-container-padding mb-lg bg-primary-container/20 rounded-lg py-2 overflow-hidden border border-primary-container/30">
+<div class="marquee">
+<span class="font-label-lg text-label-lg text-on-primary-container flex items-center">
+<span class="material-symbols-outlined mr-sm text-[16px]">campaign</span>
+                Welcome to the PlayHub! New rewards available. Stay tuned for more games!
+            </span>
+</div>
+</div>
+<!-- Main Content -->
+<main class="pb-32">
+<!-- Section 1: Recently Played -->
+<section class="mb-xl">
+<div class="px-container-padding flex justify-between items-end mb-md">
+<h2 class="font-headline-lg text-headline-lg">Recently Played</h2>
+<button class="text-primary font-label-lg text-label-lg hover:underline">View All</button>
+</div>
+<div class="flex gap-md overflow-x-auto px-container-padding no-scrollbar pb-xs">
+<!-- Game Icons -->
+<div class="flex-none w-20 space-y-2 text-center group active:scale-95 transition-all">
+<div class="w-20 h-20 bg-surface-container-highest rounded-2xl overflow-hidden border-2 border-transparent group-hover:border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A vibrant digital game icon showing a colorful puzzle piece in 3D style. The background is a bright yellow with soft shadows, creating a playful and tactile feeling. The lighting is sunny and warm, emphasizing high engagement for casual mobile gamers. Minimalist vector elements surround the main piece." src="https://lh3.googleusercontent.com/aida/ADBb0ujxSadV_uY1UjMIGYY_s6NkO9f9oBlw-AzAQuBZWfw3yBDLqwMM8pBZpiRp973AwwlaPxyAUJnSxFo5-gsVOQ3D_Z2Nm13SQgFJIPzxyf-yWCl2aGVUQQQxaKyp0TqUu4ZcMTvaALMD5ZajAoyeMmND37MCXFXn_GehR1l_PGrsGxYmlsVPSHluu_Izay2l0SOkQX-bkGnX-2C-Ge5atU7Qg4M7U_BVvlxKdWk_VnWlSneTsZyGNXy4hw"/>
+</div>
+<span class="block text-label-sm font-label-sm truncate">Super Pop</span>
+</div>
+<div class="flex-none w-20 space-y-2 text-center group active:scale-95 transition-all">
+<div class="w-20 h-20 bg-surface-container-highest rounded-2xl overflow-hidden border-2 border-transparent group-hover:border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A stylized 3D game controller icon rendered in a soft aesthetic with a bright white and light blue color palette. The controller floats against a sunny sky background with gentle depth. The style is modern playful, optimized for a snacksable entertainment app interface with tactile responsiveness." src="https://lh3.googleusercontent.com/aida/AP1WRLt3Ae0YUSU4yNiOimfJWyp7oA1mPloCEcZnF0WUodScsApZejhGMkINZyxOgKHLH5e7CmSQz3N3-l2Hq5XRjAk5tbakO07opbblxLkEWDQNUJV5cYX5TwHW8fbXQYAR0xGB8K91CtiBF-QKHc8YYNw1Dqxd_mXVNFFVjTia5Mi2dbHYE1k2MYvQzphQRzvX9mx2YbUDTKKNVBjAxrOesUNHYoKCRapzLwOfjWFKKeMpOxAkavnJHW6glQ"/>
+</div>
+<span class="block text-label-sm font-label-sm truncate">Pixel Run</span>
+</div>
+<div class="flex-none w-20 space-y-2 text-center group active:scale-95 transition-all">
+<div class="w-20 h-20 bg-surface-container-highest rounded-2xl overflow-hidden border-2 border-transparent group-hover:border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="An adorable 3D cartoon dog character looking at the viewer with big eyes. The style is clean, modern, and friendly, using soft tonal layering and a bright palette. The background is a subtle mint green. This image represents a pet-themed casual game for mobile users." src="https://lh3.googleusercontent.com/aida/AP1WRLsny2OLmdrq5t5cKVNYYxY82BDKwnfvZMqJ1dsy046CMVqBf2nwcejSQEDiFyX5nn7NAPu1Kj9ejG58lbcjAD_hOAxHmd5ci7u6RyXwbaeDV8qlZVIJZeyjrR9z63xU0Ip35AfssXklEaYUcEg1jxUWE9XrORIjVaqqFgmTRZknwITge_sAI2kQWhqyOT7U6pBi14fBSnHzGWlAg6PJgvF-WI1SX79qnslrmp_tOQSck-fiSgDwa8cY7i4"/>
+</div>
+<span class="block text-label-sm font-label-sm truncate">Pet Home</span>
+</div>
+<div class="flex-none w-20 space-y-2 text-center group active:scale-95 transition-all">
+<div class="w-20 h-20 bg-surface-container-highest rounded-2xl overflow-hidden border-2 border-transparent group-hover:border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A collection of colorful gems and jewels in a 3D match-3 game style. The lighting is high-key and vibrant, creating a rewarding visual experience. Each gem has a soft drop shadow and a subtle inner stroke for definition. The overall mood is joyful and energetic, consistent with a high-engagement mini-game platform." src="https://lh3.googleusercontent.com/aida/AP1WRLsICb6R2vq0WIywaXl3gpWGq4o8L8ma1djTQCC_qrcLDQoPGJM2X7oQO51iD7GlTHXjj95tn-wxV-PKrjmjOaJeOlj-_gA77ig3jaQGPEfuzJKFhA6cPROufai5zGN8a8567_pk5ztiz1MRTPG_hJ0xUAQKwUEyLRxEpnhtdz5OEC-zqPGsgkBggAUT5dvTXnUlyhkBQJc1fj2l1BcbfEke-CfJvwZ_7d647qKQTrKMchNF-yASNWckYw"/>
+</div>
+<span class="block text-label-sm font-label-sm truncate">Jewel Blast</span>
+</div>
+</div>
+</section>
+<!-- Section 2: Featured Games Grid -->
+<section class="px-container-padding">
+<h2 class="font-headline-lg text-headline-lg mb-md">Featured Games</h2>
+<div class="grid grid-cols-2 gap-md">
+<!-- Game Card 1 -->
+<div class="bg-surface-container-lowest rounded-lg border border-surface-variant p-2 custom-shadow game-card-press">
+<div class="relative w-full aspect-square rounded-md overflow-hidden bg-surface-dim mb-sm">
+<img class="w-full h-full object-cover" data-alt="A stylized 3D sports stadium icon with a tiny soccer ball in the foreground. The design is clean and friendly, using a palette of bright greens and soft sky blues. The lighting is optimistic and bright, creating a fun toy-like appearance. It represents a casual sports game card in a mobile discovery feed." src="https://lh3.googleusercontent.com/aida/AP1WRLuWgn47uFrh4W3t6x37JQFLbaiWNwa-p9Hd-RCIzns3o9Lw_CNTTWll768FVS8Jpryz5TyBhyRDgWTwXY6AGxc6SbUjFToLATJrd6GrvnAN0Hg5sG4_kVHODuxL28vHY0B9ibPIibCS8bYg3zeK6mISjiejT_obWyLj_PspQTn5SA202nzrRslqQEnErmfFAOZcJx81-Zmp3sNhx23PNM8wePUcpEPAJBOlNXMLtjQ3946wf6322M5PnQ"/>
+<div class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded-full">
+<span class="text-[10px] font-bold text-primary">SPORTS</span>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Goal Hero</span>
+<button class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-label-sm text-label-sm hover:opacity-80 transition-transform active:scale-90 shadow-[0px_2px_0px_#a68b00]">Play</button>
+</div>
+</div>
+<!-- Game Card 2 -->
+<div class="bg-surface-container-lowest rounded-lg border border-surface-variant p-2 custom-shadow game-card-press">
+<div class="relative w-full aspect-square rounded-md overflow-hidden bg-surface-dim mb-sm">
+<img class="w-full h-full object-cover" data-alt="A whimsical 3D library or study scene with floating books and a soft glowing lamp. The style is modern playful with a focus on relaxation and discovery. The color palette uses warm yellows and calming blues. The atmosphere is serene and encouraging, perfect for a puzzle or educational mini-game." src="https://lh3.googleusercontent.com/aida/AP1WRLt0rPoduPO-mIUFX2akvfIKX6XA6Iz03IpLUTin-X-6Vprq3C8-VoyVtGY98GyeS5ExxNGpOin2LBQqvBIpz91DIUKIwkI1LAHs5vp1J0mnfrTjgRyY3Xrcr2FoZ_Fr9ul9jJCOjBAMwxlBAlVz-_KC5z9FHjqMw-PTek_C2Ze-9OCqE1YtzITUMIwSJ8ilA7xCopdk0zcDcBiKSOqgyoWguIyu7DXLRW82sDD_ZpGmB2t3g377aw3Vrw"/>
+<div class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded-full">
+<span class="text-[10px] font-bold text-primary">PUZZLE</span>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Word Quest</span>
+<button class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-label-sm text-label-sm hover:opacity-80 transition-transform active:scale-90 shadow-[0px_2px_0px_#a68b00]">Play</button>
+</div>
+</div>
+<!-- Game Card 3 -->
+<div class="bg-surface-container-lowest rounded-lg border border-surface-variant p-2 custom-shadow game-card-press">
+<div class="relative w-full aspect-square rounded-md overflow-hidden bg-surface-dim mb-sm">
+<img class="w-full h-full object-cover" data-alt="A stylized 3D race car speeding through a colorful track with stylized wind effects. The aesthetic is high-energy and vibrant, utilizing saturated primary colors and soft depth. The lighting is sunny and clear. This image serves as a high-engagement discovery card for a racing mini-game." src="https://lh3.googleusercontent.com/aida/AP1WRLtS3jCOgfsSllbJsuDP-blECJ2Vpz-HsL7XKFGeCE6ePdXHMOOwDDiLUhQb67SfYor7yKIBxu3vPE9zQFzz_Ttnz5EkeJwY1EGxUEBlYlTCsKlzzHeFN4RnQlgvNvnFB6ZQb2PwQQ0ykfn82YFd_A2-n5qThIyVVJ-DgmyKTiHl3FcACIrYaZpm0YBOADjWvgv0yWn409mbKYMmSBhrCDFlN0OQj398b240YH1RFskQt6TEcZD0PIs0IGc"/>
+<div class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded-full">
+<span class="text-[10px] font-bold text-primary">ACTION</span>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Turbo Dash</span>
+<button class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-label-sm text-label-sm hover:opacity-80 transition-transform active:scale-90 shadow-[0px_2px_0px_#a68b00]">Play</button>
+</div>
+</div>
+<!-- Game Card 4 -->
+<div class="bg-surface-container-lowest rounded-lg border border-surface-variant p-2 custom-shadow game-card-press">
+<div class="relative w-full aspect-square rounded-md overflow-hidden bg-surface-dim mb-sm">
+<img class="w-full h-full object-cover" data-alt="A collection of colorful 3D blocks stacked in a playful, physics-defying arrangement. The lighting is soft and bright, highlighting the tactile quality of the surfaces. The palette includes sunny yellows, mint greens, and sky blues. This image represents a fun and accessible building game for casual play." src="https://lh3.googleusercontent.com/aida/ADBb0uiuKR74L5DryMWZs2Xwi436mgIn9JNXRA4Nm8oXs-1Eeqq2Wng6iX2icKP3j5s4doX6HZ1scXv8TeoXKCTqjUfUxroZCvV3R500SmlpuF9wgNwNGoW8VgTeAbnfS9XIndQZSXEBIx4V3yqbZ10Aly4ruj07wrUgJGFfyvgcHtAvdaD3Nb_8TKV2LiL7fZi-kQCFIaERUUtBf9Jc9eLiNWd7nIg0oS2zsnOWSaZwikfw3eHzVRcDwQyqZpI"/>
+<div class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-0.5 rounded-full">
+<span class="text-[10px] font-bold text-primary">CASUAL</span>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Block Build</span>
+<button class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full font-label-sm text-label-sm hover:opacity-80 transition-transform active:scale-90 shadow-[0px_2px_0px_#a68b00]">Play</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Actions -->
+<div class="fixed right-container-padding bottom-28 flex flex-col gap-md z-30">
+<button class="w-14 h-14 bg-surface-container-lowest rounded-full flex items-center justify-center custom-shadow border border-surface-variant transition-transform active:scale-90 hover:opacity-90">
+<span class="material-symbols-outlined text-primary text-[32px]">leaderboard</span>
+</button>
+<button class="w-14 h-14 bg-primary-container rounded-full flex items-center justify-center custom-shadow border-2 border-primary transition-transform active:scale-90 hover:opacity-90 animate-bounce">
+<span class="material-symbols-outlined text-on-primary-container text-[32px]" style="font-variation-settings: 'FILL' 1;">card_giftcard</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 pb-safe bg-surface-container-lowest dark:bg-inverse-surface z-50 rounded-t-lg shadow-[0px_-8px_16px_rgba(47,53,66,0.08)]">
+<!-- Home Tab (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-xl px-4 py-2 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-lg text-label-lg">Home</span>
+</a>
+<!-- Tasks Tab -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim p-2 transition-all duration-200 active:scale-90 hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-lg text-label-lg">Tasks</span>
+</a>
+<!-- Profile Tab -->
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim p-2 transition-all duration-200 active:scale-90 hover:bg-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-lg text-label-lg">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for currency chips
+        document.querySelectorAll('.flex.items-center.gap-1.bg-surface-container-low').forEach(chip => {
+            chip.addEventListener('click', () => {
+                chip.style.transform = 'scale(1.1)';
+                setTimeout(() => chip.style.transform = 'scale(1)', 150);
+            });
+        });
+
+        // Simple haptic feedback simulation on game cards
+        document.querySelectorAll('.game-card-press').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.classList.add('bg-surface-container-high');
+            });
+            card.addEventListener('touchend', () => {
+                card.classList.remove('bg-surface-container-high');
+            });
+        });
+    </script>
+</body></html>
